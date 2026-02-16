@@ -1,0 +1,33 @@
+flowchart TD
+    Start([main.py]) --> App[gui/app.py<br/>AplicacionCSE]
+    
+    App --> TabIntegrantes[Pestaña Integrantes]
+    App --> TabMedios[Pestaña Test Medios]
+    App --> TabResultados[Pestaña Resultados]
+    App --> Calculate[Calcular]
+    
+    TabIntegrantes --> IntegranteFrame[IntegranteFrame]
+    IntegranteFrame --> CoefData[(coefficients.py)]
+    
+    TabMedios --> MediosFrame[TestMediosFrame]
+    
+    Calculate --> CalcIncome[income.py<br/>ingreso_equivalente]
+    Calculate --> CalcNeeds[needs_index.py<br/>indice_necesidades]
+    Calculate --> CalcCorrected[needs_index.py<br/>ingreso_corregido]
+    Calculate --> CalcTramo[income.py<br/>tramo_por_ingreso]
+    Calculate --> EvalMedios[means_test.py<br/>test_medios]
+    
+    CalcIncome --> ReportGen[report.py]
+    CalcNeeds --> ReportGen
+    CalcCorrected --> ReportGen
+    CalcTramo --> ReportGen
+    EvalMedios --> ReportGen
+    
+    ReportGen --> Display[Resultado<br/>Widget Texto]
+    Display --> End([Usuario])
+    
+    style Start fill:#e1f5e1
+    style End fill:#e1f5e1
+    style App fill:#fff4e6
+    style Calculate fill:#ffe6e6
+    style ReportGen fill:#e6f3ff
